@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Port Halcyon" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23182334'/%3E%3Cstop offset='100%25' stop-color='%232a3f5f'/%3E%3C/linearGradient%3E%3ClinearGradient id='sun' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fcd34d'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='210' r='96' fill='url(%23sun)' opacity='0.92'/%3E%3Cpath d='M232 340 L242 180 L270 180 L280 340 Z' fill='%23faf6f0'/%3E%3Crect x='236' y='162' width='40' height='22' rx='6' fill='%23fef3c7'/%3E%3Cpath d='M232 164 L256 136 L280 164 Z' fill='%23d97706'/%3E%3Cpath d='M64 368 Q160 328 256 364 T448 356 L448 448 L64 448 Z' fill='%230ea5e9' opacity='0.35'/%3E%3Cpath d='M64 396 Q160 364 256 392 T448 388 L448 448 L64 448 Z' fill='%2338bdf8' opacity='0.45'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23182334'/%3E%3Cstop offset='100%25' stop-color='%232a3f5f'/%3E%3C/linearGradient%3E%3ClinearGradient id='sun' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fcd34d'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='210' r='96' fill='url(%23sun)' opacity='0.92'/%3E%3Cpath d='M232 340 L242 180 L270 180 L280 340 Z' fill='%23faf6f0'/%3E%3Crect x='236' y='162' width='40' height='22' rx='6' fill='%23fef3c7'/%3E%3Cpath d='M232 164 L256 136 L280 164 Z' fill='%23d97706'/%3E%3Cpath d='M64 368 Q160 328 256 364 T448 356 L448 448 L64 448 Z' fill='%230ea5e9' opacity='0.35'/%3E%3Cpath d='M64 396 Q160 364 256 392 T448 388 L448 448 L64 448 Z' fill='%2338bdf8' opacity='0.45'/%3E%3C/svg%3E" />
-  <title>Port Halcyon — 第1話「海辺の丘に到着」</title>
+  <title>Port Halcyon — 港町のシェアハウス英会話 (EP.01 - EP.02)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -68,7 +68,6 @@
       border-bottom-color: #b45309;
     }
 
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -100,11 +99,11 @@
         </div>
         <div class="truncate">
           <div class="font-serif-title text-sm sm:text-base font-bold tracking-wide text-amber-100 leading-tight truncate">Port Halcyon</div>
-          <div class="text-[11px] text-slate-300 leading-tight truncate">EP.01 海辺の丘に到着</div>
+          <div id="header-ep-subtitle" class="text-[11px] text-slate-300 leading-tight truncate">EP.01 海辺の丘に到着</div>
         </div>
       </div>
 
-      <!-- Speech Speed & Reset Controls -->
+      <!-- Speech Speed, JP toggle, Backup & Reset Controls -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button id="btn-speed" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-600/60 text-xs font-medium text-amber-200 flex items-center gap-1 transition" title="音声スピード切替">
           <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
@@ -128,7 +127,7 @@
     <nav class="hidden md:flex max-w-4xl mx-auto px-5 items-center gap-1 pb-2">
       <button data-tab="story" class="tab-btn flex-1 min-w-[78px] py-1.5 px-2.5 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition">
         <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
-        <span>第1話</span>
+        <span>ストーリー</span>
       </button>
       <button data-tab="dojo" class="tab-btn flex-1 min-w-[84px] py-1.5 px-2.5 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition">
         <i data-lucide="blocks" class="w-4 h-4 shrink-0"></i>
@@ -150,12 +149,18 @@
   <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6 pb-24 md:pb-8">
     <!-- TAB 1: STORY -->
     <section id="view-story" class="space-y-4">
+      <!-- Episode Switcher Bar -->
+      <div id="episode-switcher" class="grid grid-cols-2 gap-2">
+        <!-- Rendered by JS -->
+      </div>
+
       <!-- Scene Banner -->
       <div class="relative rounded-2xl overflow-hidden shadow-md border border-amber-900/15 bg-slate-900">
         <img
+          id="scene-bg-img"
           src="./assets/bg_harbor.jpg"
-          alt="海辺の港町とシェアハウス"
-          class="w-full h-44 sm:h-60 object-cover object-center opacity-90"
+          alt="Port Halcyonの舞台背景"
+          class="w-full h-44 sm:h-60 object-cover object-center opacity-90 transition-opacity duration-300"
         />
         <div class="absolute inset-0 bg-gradient-to-t from-[#121b2a] via-[#121b2a]/35 to-transparent"></div>
         <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
@@ -182,11 +187,8 @@
 
       <!-- Scene Jump / Chapter Controls -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-slate-500">
-        <div class="flex items-center gap-1.5">
-          <span>チャプター移動:</span>
-          <button data-jump="0" class="jump-btn px-2.5 py-1 rounded-md border border-slate-200 bg-white hover:bg-amber-50 hover:border-amber-300 transition">1. 到着</button>
-          <button data-jump="4" class="jump-btn px-2.5 py-1 rounded-md border border-slate-200 bg-white hover:bg-amber-50 hover:border-amber-300 transition">2. リビング</button>
-          <button data-jump="8" class="jump-btn px-2.5 py-1 rounded-md border border-slate-200 bg-white hover:bg-amber-50 hover:border-amber-300 transition">3. カフェ</button>
+        <div id="chapter-jumps" class="flex items-center gap-1.5 flex-wrap">
+          <!-- Rendered by JS -->
         </div>
         <span id="tts-status" class="text-[11px] text-slate-400">スピーカーアイコンで英語音声を再生できます</span>
       </div>
@@ -201,13 +203,20 @@
               <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 型の入れ替え道場（1日1分からOK）
             </span>
             <h2 class="font-serif-title text-xl font-bold">「型」の中身を入れ替えて、体で覚える</h2>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1">文法用語は覚えなくてOK。第1話で出てきた3つの万能フレーズの単語を入れ替えて、いろんな場面で使える感覚を掴みましょう。</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">文法用語は覚えなくてOK。第1話・第2話で出てきた6つの万能フレーズの単語を入れ替えて、いろんな場面で使える感覚を掴みましょう。</p>
           </div>
           <div class="text-right shrink-0 bg-white/10 rounded-xl px-3 py-2 border border-white/10">
             <div class="text-[11px] text-slate-300">道場クリア</div>
             <div class="text-lg font-bold text-amber-300"><span id="dojo-score">0</span><span class="text-xs text-slate-300 font-normal"> 回</span></div>
           </div>
         </div>
+      </div>
+
+      <!-- Episode Filter in Dojo -->
+      <div class="flex items-center gap-1.5">
+        <button data-dojo-ep="all" type="button" class="dojo-ep-filter px-3 py-1.5 rounded-lg text-xs font-semibold transition">すべて (6)</button>
+        <button data-dojo-ep="ep1" type="button" class="dojo-ep-filter px-3 py-1.5 rounded-lg text-xs font-semibold transition">EP.01 (3)</button>
+        <button data-dojo-ep="ep2" type="button" class="dojo-ep-filter px-3 py-1.5 rounded-lg text-xs font-semibold transition">EP.02 (3)</button>
       </div>
 
       <!-- Pattern Selector -->
@@ -221,7 +230,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: LIFE NOTEBOOK (Phrases + Grammar 1-liners + Lore) -->
+    <!-- TAB 3: LIFE NOTEBOOK (Phrases + Grammar 1-liners + Vocab + Lore) -->
     <section id="view-notebook" class="hidden space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-2xl p-4 sm:p-5 border border-amber-900/10 shadow-sm">
         <div>
@@ -245,7 +254,7 @@
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-900/10 shadow-sm">
         <h2 class="font-serif-title text-xl font-bold text-slate-800 mb-1">シェアハウスの住人と街の人々</h2>
         <p class="text-xs sm:text-sm text-slate-500 mb-4">英語で掛け合いを重ねるほど親密度が上がり、相手の過去や特別なエピソードが解放されます。</p>
-        <div id="characters-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div id="characters-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <!-- Rendered by JS -->
         </div>
       </div>
@@ -269,7 +278,7 @@
     <div class="grid grid-cols-4 gap-1 px-2 pt-1.5">
       <button data-tab="story" type="button" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition min-h-[48px]">
         <i data-lucide="book-open" class="w-5 h-5 mb-0.5"></i>
-        <span>第1話</span>
+        <span>ストーリー</span>
       </button>
       <button data-tab="dojo" type="button" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition min-h-[48px]">
         <i data-lucide="blocks" class="w-5 h-5 mb-0.5"></i>
@@ -313,12 +322,8 @@
         </button>
       </div>
 
-      <!-- Current Stats Summary -->
-      <div id="backup-stats" class="grid grid-cols-3 gap-2 bg-slate-50 rounded-xl p-3 border border-slate-200/80 text-center">
-        <!-- Populated by JS -->
-      </div>
+      <div id="backup-stats" class="grid grid-cols-3 gap-2 bg-slate-50 rounded-xl p-3 border border-slate-200/80 text-center"></div>
 
-      <!-- Export Section -->
       <div class="space-y-2">
         <div class="flex items-center justify-between">
           <label for="backup-export-text" class="text-xs font-bold text-slate-700">1. 今の記録を書き出す（バックアップ）</label>
@@ -329,7 +334,6 @@
         <textarea id="backup-export-text" readonly rows="3" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-[11px] font-mono text-slate-600 focus:outline-none"></textarea>
       </div>
 
-      <!-- Import Section -->
       <div class="space-y-2 pt-2 border-t border-slate-100">
         <label for="backup-import-text" class="text-xs font-bold text-slate-700 block">2. 保存したコードから復元する</label>
         <textarea id="backup-import-text" rows="3" placeholder="ここにセーブコードを貼り付けて「復元する」を押してください" class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-[11px] font-mono text-slate-800 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 focus:outline-none"></textarea>
@@ -341,7 +345,6 @@
         </div>
       </div>
 
-      <!-- Home Screen App Deploy Section -->
       <div class="space-y-2.5 pt-3 border-t border-slate-200">
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
@@ -354,7 +357,7 @@
         </div>
         <ol class="text-[11px] text-slate-600 space-y-1 list-decimal list-inside leading-relaxed bg-amber-50/70 border border-amber-200/80 rounded-xl p-3">
           <li>上の「index.html保存」でHTMLファイルを保存します。</li>
-          <li><strong>Netlify Drop</strong> や <strong>GitHub Pages</strong> にアップロードして専用URLを発行します。</li>
+          <li><strong>GitHub Pages</strong> や <strong>Netlify Drop</strong> にアップロードして専用URLを発行します。</li>
           <li>そのURLをスマホの Safari / Chrome で開き、<strong>「ホーム画面に追加」</strong>を選ぶと全画面アプリとして起動できます。</li>
         </ol>
       </div>
@@ -368,7 +371,7 @@
         <div class="w-9 h-9 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
           <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
         </div>
-        <h3 class="font-bold text-base">第1話の記録をリセットしますか？</h3>
+        <h3 class="font-bold text-base">学習記録をリセットしますか？</h3>
       </div>
       <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">ストーリーの進行、獲得したフレーズ、キャラクターの親密度、道場の記録を初期状態に戻して最初から遊び直せます。</p>
       <div class="flex items-center justify-end gap-2 pt-1">
@@ -388,9 +391,7 @@
         age: '32歳',
         style: 'ゆっくり・丁寧・聞き取りやすい',
         avatar: './assets/char_liam.jpg',
-        accent: 'amber',
-        bio: 'かつて世界中を旅していた元バックパッカー。穏やかでお茶目だが、10年前に旅をやめてこの港町に定住した理由には少し切ない過去がある。',
-        unlockHint: '親密度 Lv.2 で「リアムが旅をやめた理由」の断片が解放されます。'
+        bio: 'かつて世界中を旅していた元バックパッカー。穏やかでお茶目だが、10年前に旅をやめてこの港町に定住した理由には少し切ない過去がある。'
       },
       chloe: {
         id: 'chloe',
@@ -399,9 +400,7 @@
         age: '21歳',
         style: 'テンポが速い・くだけた日常口語',
         avatar: './assets/char_chloe.jpg',
-        accent: 'sky',
-        bio: '好奇心旺盛で少しおっちょこちょいな留学生。楽しいことが大好きで、週末の港マーケットや小旅行に主人公をどんどん巻き込んでいく。',
-        unlockHint: '親密度 Lv.2 で「クロエおすすめの週末スポット」が解放されます。'
+        bio: '好奇心旺盛で少しおっちょこちょいな留学生。楽しいことが大好きで、週末の港マーケットや小旅行に主人公をどんどん巻き込んでいく。'
       },
       noah: {
         id: 'noah',
@@ -410,15 +409,24 @@
         age: '27歳',
         style: 'シンプル・クール・自然なネイティブ表現',
         avatar: './assets/char_noah.jpg',
-        accent: 'slate',
-        bio: '最初は無口で少し距離を感じるが、コーヒーとフィルム写真への愛は深い。シェアハウスの壁に飾られた「30年前の古い写真」の謎を追いかけている。',
-        unlockHint: '親密度 Lv.2 で「壁のモノクロ写真に写る場所」のロアが解放されます。'
+        bio: '最初は無口で少し距離を感じるが、コーヒーとフィルム写真への愛は深い。シェアハウスの壁に飾られた「1996年の古い写真」の謎を追いかけている。'
+      },
+      sofia: {
+        id: 'sofia',
+        name: 'ソフィア (Sofia)',
+        role: '多国籍コミュニティの頼れる先輩',
+        age: '28歳',
+        style: 'はっきり明瞭・実用＆旅行の達人',
+        avatar: './assets/char_sofia.jpg',
+        bio: '街の店や歴史にとても詳しい頼れるお姉さん。買い物や旅行の手配が得意で、第2話の港マーケットで主人公に「岬の古書店」の手がかりを教えてくれる。'
       }
     };
 
     const PHRASES = [
+      // EP.01 Phrases
       {
         id: 'p1',
+        ep: 'ep1',
         chunk: 'I just got [場所].',
         example: 'I just got here.',
         jp: '今ちょうどここに着いたところです。',
@@ -445,6 +453,7 @@
       },
       {
         id: 'p2',
+        ep: 'ep1',
         chunk: 'Sorry, could you say that again?',
         example: 'Sorry, could you say that again? A bit slower, please.',
         jp: 'すみません、もう一度言ってもらえますか？ もう少しゆっくりお願いします。',
@@ -456,7 +465,7 @@
           { label: '後ろに一言足してカスタマイズ', options: [
             { en: 'A bit slower, please.', jp: 'もう少しゆっくりお願い', full: 'Sorry, could you say that again? A bit slower, please.', fullJp: 'すみません、もう一度いいですか？もう少しゆっくりお願いします。' },
             { en: 'I missed the last part.', jp: '最後の部分を聞き逃した', full: 'Sorry, could you say that again? I missed the last part.', fullJp: 'すみません、もう一度いいですか？最後の部分を聞き逃してしまって。' },
-            { en: 'It\'s a bit noisy here.', jp: 'ここ少し騒がしくて', full: 'Sorry, could you say that again? It\'s a bit noisy here.', fullJp: 'すみません、もう一度いいですか？ここ少し騒がしくて。' },
+            { en: "It's a bit noisy here.", jp: 'ここ少し騒がしくて', full: "Sorry, could you say that again? It's a bit noisy here.", fullJp: 'すみません、もう一度いいですか？ここ少し騒がしくて。' },
             { en: 'What does that mean?', jp: 'どういう意味？', full: 'Sorry, what does that mean?', fullJp: 'ごめん、それってどういう意味？' }
           ]}
         ],
@@ -471,6 +480,7 @@
       },
       {
         id: 'p3',
+        ep: 'ep1',
         chunk: 'Could I get [A] instead of [B]?',
         example: 'Could I get oat milk instead of regular milk?',
         jp: '普通のミルクの代わりに、オーツミルクにしてもらえますか？',
@@ -494,10 +504,93 @@
             { text: 'I want salad without fries, please.', correct: false, feedback: '通じますが、"instead of" を使うと「差し替え」のニュアンスがより正確に伝わります。' }
           ]
         }
+      },
+      // EP.02 Phrases
+      {
+        id: 'p4',
+        ep: 'ep2',
+        chunk: 'What do you recommend [〜]?',
+        example: 'Everything looks so good! What do you recommend?',
+        jp: '全部おいしそう！おすすめはどれですか？',
+        who: 'chloe',
+        scene: 'EP.02 Scene 1 · 港マーケットのシナモンロール屋台',
+        memory: '焼きたての香りが漂う港マーケットで、クロエと一緒に並んだ屋台でおすすめを聞いた一言。',
+        grammarNote: 'メニューや商品が並んでいるとき、「どれがいい？」と店員さんや友達に聞く最強の万能表現。後ろに "for lunch" や "around here" を足せば観光やレストランでもそのまま使えます。',
+        slots: [
+          { label: '場面に合わせてアレンジする', options: [
+            { en: 'What do you recommend?', jp: 'おすすめはどれですか？（基本）', full: 'Everything looks so good! What do you recommend?', fullJp: '全部おいしそう！おすすめはどれですか？' },
+            { en: 'for a first-timer', jp: '初めての人におすすめは？', full: 'What do you recommend for a first-timer?', fullJp: '初めて食べるならどれがおすすめですか？' },
+            { en: 'around here', jp: 'この辺でおすすめの場所は？', full: 'What do you recommend around here?', fullJp: 'このあたりでおすすめのお店や場所はありますか？' },
+            { en: 'to drink with this', jp: 'これに合う飲み物は？', full: 'What do you recommend to drink with this?', fullJp: 'これに合わせる飲み物はどれがおすすめですか？' }
+          ]}
+        ],
+        quiz: {
+          prompt: '海外のレストランでメニューに迷ってしまった！店員さんに「おすすめは何ですか？」と聞いてみよう。',
+          choices: [
+            { text: 'What do you recommend?', correct: true, feedback: '大正解！シンプルなのに一番自然で、相手も嬉しそうに教えてくれる表現です。' },
+            { text: 'What is your recommend?', correct: false, feedback: '惜しい！recommend は動詞なので "What do you recommend?" の形にします。' },
+            { text: 'Tell me good food.', correct: false, feedback: '少しぶっきらぼうに聞こえてしまいます。"What do you recommend?" なら丁寧でスマート！' }
+          ]
+        }
+      },
+      {
+        id: 'p5',
+        ep: 'ep2',
+        chunk: 'How much is [〇〇]? / Do you take cards?',
+        example: 'How much is this? Also, do you take cards?',
+        jp: 'これはいくらですか？あと、カードは使えますか？',
+        who: 'sofia',
+        scene: 'EP.02 Scene 2 · 港マーケットのお会計',
+        memory: '屋台でのお会計をスマートに乗り切ったあと、後ろにいたソフィアとばったり出会うきっかけになった表現。',
+        grammarNote: '「カード使えますか？」は "Can I use a credit card?" でも通じますが、ネイティブは圧倒的に短くて自然な "Do you take cards?"（take＝受け付ける）を使います！',
+        slots: [
+          { label: '支払い・値段のバリエーション', options: [
+            { en: 'this / cards', jp: 'これはいくら？カード使える？', full: 'How much is this? Do you take cards?', fullJp: 'これはいくらですか？カードは使えますか？' },
+            { en: 'two of these / Apple Pay', jp: 'これ2つでいくら？Apple Pay使える？', full: 'How much for two of these? Do you take Apple Pay?', fullJp: 'これ2つでいくらですか？Apple Payは使えますか？' },
+            { en: 'the total / cash only', jp: '合計いくらですか？現金のみ？', full: 'How much is the total? Is it cash only?', fullJp: '合計はおいくらですか？現金のみでしょうか？' },
+            { en: 'a bag of apples / contactless', jp: 'りんご1袋いくら？タッチ決済使える？', full: 'How much is a bag of apples? Do you take contactless?', fullJp: 'りんご1袋いくらですか？タッチ決済は使えますか？' }
+          ]}
+        ],
+        quiz: {
+          prompt: '海外の個人経営カフェや屋台で「カードは使えますか？」と自然に聞きたい！',
+          choices: [
+            { text: 'Do you take cards?', correct: true, feedback: '完璧！短くてネイティブらしさ満点。旅行でも海外生活でも毎日使えます。' },
+            { text: 'Do you have cards?', correct: false, feedback: 'これだと「カード持ってますか？」になってしまいます。"take"（受け付ける）を使いましょう。' },
+            { text: 'Card OK?', correct: false, feedback: '単語だけでも通じますが、"Do you take cards?" と言えるだけで一気にスマートになります！' }
+          ]
+        }
+      },
+      {
+        id: 'p6',
+        ep: 'ep2',
+        chunk: 'Do you know where [〇〇] is?',
+        example: 'Do you know where Halcyon Books is?',
+        jp: 'ハルシオン古書店がどこにあるか知っていますか？',
+        who: 'sofia',
+        scene: 'EP.02 Scene 3 · アンティーク露店',
+        memory: '1996年の写真と同じスタンプを見つけたとき、ソフィアに古書店の場所を尋ねた一言。物語が大きく動き出した。',
+        grammarNote: 'ただ "Where is 〜?" と聞くより、"Do you know where 〜 is?" とクッションを置くだけで丁寧になります。後ろが "where is 〜" ではなく "where 〜 is" の語順になるのがポイントです！',
+        slots: [
+          { label: '探している場所を入れ替える', options: [
+            { en: 'Halcyon Books', jp: 'ハルシオン古書店', full: 'Do you know where Halcyon Books is?', fullJp: 'ハルシオン古書店がどこにあるか知っていますか？' },
+            { en: 'the nearest station', jp: '一番近い駅', full: 'Do you know where the nearest station is?', fullJp: '最寄り駅がどこにあるかご存知ですか？' },
+            { en: 'the restroom', jp: 'お手洗い', full: 'Excuse me, do you know where the restroom is?', fullJp: 'すみません、お手洗いはどこかご存知ですか？' },
+            { en: 'the bus stop for downtown', jp: '市街地行きのバス停', full: 'Do you know where the bus stop for downtown is?', fullJp: '市街地行きのバス停がどこか知っていますか？' }
+          ]}
+        ],
+        quiz: {
+          prompt: '街で人に「一番近い駅がどこにあるかご存知ですか？」と丁寧に尋ねたい！',
+          choices: [
+            { text: 'Do you know where the nearest station is?', correct: true, feedback: '完璧！"where + 場所 + is" の語順までバッチリ押さえられました！' },
+            { text: 'Do you know where is the nearest station?', correct: false, feedback: '惜しい！意味は通じますが、"Do you know" の後ろは "where the nearest station is" の語順が自然です。' },
+            { text: 'Where the nearest station?', correct: false, feedback: 'be動詞（is）が抜けています。"Do you know where 〜 is?" の型を丸ごと覚えましょう！' }
+          ]
+        }
       }
     ];
 
     const VOCAB_GLOSSARY = [
+      // EP.01 Vocab
       {
         id: 'v_right',
         match: 'right?',
@@ -512,7 +605,7 @@
         match: 'goes really well with',
         head: 'go (really) well with 〜',
         meaning: '〜と（すごく）相性がいい・よく合う',
-        core: 'ここでの go は「行く」ではなく「（一緒に）しっくりいく・調和する」というイメージ。料理・飲み物・服の組み合わせなど、日常でめちゃくちゃ使います！ oat milk（単数）が主語なので go に es がついて goes になっています。',
+        core: 'ここでの go は「行く」ではなく「（一緒に）しっくりいく・調和する」というイメージ。料理・飲み物・服の組み合わせなど、日常でめちゃくちゃ使います！主語が単数なので go に es がついて goes になっています。',
         example: 'This cheese goes well with red wine.',
         exampleJp: 'このチーズは赤ワインによく合うよ。'
       },
@@ -566,7 +659,7 @@
         match: 'way too fast',
         head: 'way too 〜',
         meaning: 'めちゃくちゃ〜すぎる',
-        core: 'too（〜すぎる）の前に way をつけると「はるかに・めちゃくちゃ」と強調できます。口語でネイティブが大好き表現です。',
+        core: 'too（〜すぎる）の前に way をつけると「はるかに・めちゃくちゃ」と強調できます。口語でネイティブが大好きな表現です。',
         example: 'This coffee is way too hot!',
         exampleJp: 'このコーヒー、めちゃくちゃ熱すぎる！'
       },
@@ -659,6 +752,70 @@
         core: 'パズルを解くように「いろいろ調べて答えにたどり着く」イメージ。謎解きでも日常のトラブル解決でも大活躍します。',
         example: "Let's figure out how to get there.",
         exampleJp: 'そこへの行き方を調べよう。'
+      },
+      // EP.02 Vocab
+      {
+        id: 'v_just_in_time',
+        match: 'just in time',
+        head: 'just in time',
+        meaning: 'ギリギリ間に合った！',
+        core: 'on time は「時間ぴったり」、in time は「締め切りや売り切れに間に合う」。just をつけると「ギリギリセーフ！」の臨場感が出ます。',
+        example: 'We got to the station just in time!',
+        exampleJp: '駅にギリギリ間に合ったよ！'
+      },
+      {
+        id: 'v_smells_amazing',
+        match: 'smells amazing',
+        head: 'smell(s) amazing',
+        meaning: 'すごくいい匂いがする！',
+        core: 'smell は「においを嗅ぐ」だけでなく「〜な匂いがする」という意味。パン屋・カフェ・料理で "It smells amazing!" と言うだけで会話が弾みます。',
+        example: 'Whoa, something smells amazing in the kitchen.',
+        exampleJp: 'わあ、キッチンからすごくいい匂いがするね。'
+      },
+      {
+        id: 'v_fresh_oven',
+        match: 'fresh out of the oven',
+        head: 'fresh out of the oven',
+        meaning: 'オーブンから出たばかりの焼きたて！',
+        core: 'fresh（新鮮・できたて）＋ out of the oven（オーブンから出たばかり）。パン屋やピザ屋でよく聞く幸せな英語表現です。',
+        example: 'These croissants are fresh out of the oven.',
+        exampleJp: 'このクロワッサン、今焼き上がったばかりですよ。'
+      },
+      {
+        id: 'v_run_into',
+        match: 'running into you',
+        head: 'run into [人]',
+        meaning: '（人に）偶然ばったり会う',
+        core: '直訳は「〜に走り込む・ぶつかる」。街やカフェで知り合いに偶然会ったとき、"Fancy running into you here!"（こんなところで会うなんて！）のように使います。',
+        example: 'I ran into Chloe at the harbor market.',
+        exampleJp: '港マーケットでクロエにばったり会ったよ。'
+      },
+      {
+        id: 'v_ill_take',
+        match: "I'll take",
+        head: "I'll take [〇〇]",
+        meaning: '〇〇をください／〇〇にします（買い物・注文）',
+        core: `お店で買うものを決めたときの定番表現。"I'll buy..." と言うより圧倒的に自然で、"I'll take two."（2つもらいます）のように使います。`,
+        example: "I'll take this one, please.",
+        exampleJp: 'これにします（これをください）。'
+      },
+      {
+        id: 'v_right_around',
+        match: 'right around the corner',
+        head: 'right around the corner',
+        meaning: 'すぐそこの角を曲がったところ（目と鼻の先）',
+        core: '道案内で「すぐそこだよ！」と教えるときの定番フレーズ。right は「ちょうど・すぐ」という強調のニュアンスです。',
+        example: 'The coffee shop is right around the corner.',
+        exampleJp: 'そのカフェはすぐそこの角を曲がったところだよ。'
+      },
+      {
+        id: 'v_used_to',
+        match: 'used to',
+        head: 'used to [動詞]',
+        meaning: '昔はよく〜していた（今はもうしていない）',
+        core: '「使う（use）」ではなく、「以前は〜だったんだけどね」と過去を懐かしむときに使う重要表現。物語や雑談で人の過去を語るときに必ず出てきます。',
+        example: 'Liam used to travel all over the world.',
+        exampleJp: 'リアムは昔、世界中を旅していたんだよ。'
       }
     ];
 
@@ -674,7 +831,7 @@
       {
         id: 'lore2',
         title: 'クロエの「港マーケット裏リスト」',
-        unlockCond: 'Scene 2（クロエとの会話）をクリア',
+        unlockCond: 'EP.01 Scene 2 をクリア',
         unlockedByDefault: false,
         tag: '日常メモ',
         body: '毎週土曜の朝に開かれる港マーケット。クロエいわく「角の焼きたてシナモンロール屋は朝9時に売り切れる」らしい。今度の週末、一緒に行く約束をした。'
@@ -682,226 +839,445 @@
       {
         id: 'lore3',
         title: 'カフェの壁に飾られた「1996年のモノクロ写真」',
-        unlockCond: '第1話をクリア',
+        unlockCond: 'EP.01 をクリア',
         unlockedByDefault: false,
         tag: 'ミステリー',
         body: 'ノアがカウンターの奥にそっと飾っている古いモノクロ写真。そこには今と同じシェアハウスのテラスと、見知らぬ若い男女、そして裏側に薄く書かれた「Meet me where the fog clears.（霧が晴れる場所で会おう）」という英語のメモが残されている。リアムはこの写真のことを知っているのだろうか……？'
+      },
+      {
+        id: 'lore4',
+        title: '岬の古書店『Halcyon Books』とリアムの昔話',
+        unlockCond: 'EP.02 をクリア',
+        unlockedByDefault: false,
+        tag: 'ミステリー',
+        body: '港マーケットのアンティーク露店で見つけた古いポストカードに押されていたスタンプ『Halcyon Books & Film』。ソフィアによると、岬の灯台のすぐ近くにある古い古書店兼カメラ屋で、実はオーナーのリアムも昔よくそこに通っていたらしい。次の休み、ノアと一緒に訪ねてみることに……！'
       }
     ];
+
+    // Multi-Episode Definitions
+    const EPISODES = {
+      ep1: {
+        id: 'ep1',
+        code: 'EP.01',
+        shortTitle: '海辺の丘に到着',
+        bgImg: './assets/bg_harbor.jpg',
+        jumps: [
+          { label: '1. 到着', step: 0 },
+          { label: '2. リビング', step: 4 },
+          { label: '3. カフェ', step: 8 }
+        ],
+        steps: [
+          // Scene 1: Arrival & Liam
+          {
+            sceneNum: 1,
+            scenePill: 'EP.01 · Scene 1 / 3 · シェアハウスの玄関',
+            sceneTitle: '夕暮れの丘の上、新しい暮らしの始まり',
+            sceneSubtitle: '潮風の吹く坂道を登りきると、温かい灯りのともる木造のシェアハウスが現れた。',
+            type: 'dialogue',
+            speaker: 'narration',
+            ctaLabel: '玄関のドアが開く',
+            textJp: '空港からの長旅を終え、海を見下ろす港町 Port Halcyon に到着した。重いスーツケースを引いて玄関のベルを鳴らすと、中から穏やかな笑顔の男性が出てくる。'
+          },
+          {
+            sceneNum: 1,
+            scenePill: 'EP.01 · Scene 1 / 3 · シェアハウスの玄関',
+            sceneTitle: '夕暮れの丘の上、新しい暮らしの始まり',
+            sceneSubtitle: 'オーナーのリアムが玄関まで迎えに出てきてくれた。',
+            type: 'dialogue',
+            speaker: 'liam',
+            en: 'Hey there! Welcome to The Lighthouse. You must be our new housemate. Did you just arrive?',
+            jp: 'やあ！『ザ・ライトハウス』へようこそ。新しいルームメイトだね。今着いたばかり？'
+          },
+          {
+            sceneNum: 1,
+            scenePill: 'EP.01 · Scene 1 / 3 · シェアハウスの玄関',
+            sceneTitle: 'リアムに返事をしてみよう',
+            sceneSubtitle: '【今日の型 1】「今ちょうどここに着いたところです」を伝えてみよう。',
+            type: 'choice',
+            speaker: 'liam',
+            prompt: 'リアムに「はい、今ちょうど着いたところです！」と自然に返してみよう。',
+            targetPhraseId: 'p1',
+            bondChar: 'liam',
+            choices: [
+              {
+                en: 'Yeah, I just got here! Nice to meet you.',
+                jp: 'はい、今ちょうど着いたところです！はじめまして。',
+                replyEn: "Nice to meet you too! I'm Liam. You look a little tired—come on in, I'll take your bag.",
+                replyJp: 'こちらこそはじめまして！僕はリアムだよ。少し疲れてるね、中へどうぞ。荷物は持つよ。',
+                bondGain: 15
+              },
+              {
+                en: 'Yes, I just got here. It was a long flight!',
+                jp: 'はい、今着いたところです。長いフライトでした！',
+                replyEn: 'I bet! Welcome to Port Halcyon. Come inside and catch your breath.',
+                replyJp: 'それは大変だったね！Port Halcyonへようこそ。中に入って一息ついて。',
+                bondGain: 15
+              }
+            ]
+          },
+          {
+            sceneNum: 1,
+            scenePill: 'EP.01 · Scene 1 / 3 · シェアハウスの玄関',
+            sceneTitle: '新しい型をノートに記録した！',
+            sceneSubtitle: 'リアムとの距離が少し縮まった。',
+            type: 'milestone',
+            phraseId: 'p1',
+            charId: 'liam',
+            note: '「たった今着いた」は "I just got here." だけでOK！旅行でも留学でも初日に必ず使える万能フレーズです。'
+          },
+
+          // Scene 2: Living room & Chloe
+          {
+            sceneNum: 2,
+            scenePill: 'EP.01 · Scene 2 / 3 · 2階のリビング',
+            sceneTitle: '嵐のようなルームメイト',
+            sceneSubtitle: '階段を上がると、マグカップを持った元気な女の子が勢いよく飛び出してきた。',
+            type: 'dialogue',
+            speaker: 'chloe',
+            en: "Oh! You're the new housemate! I'm Chloe! Wait—are you free this Saturday? There's this amazing harbor market down by the pier and their cinnamon rolls sell out by nine!",
+            jp: 'あっ！新しいハウスメイトだよね！私クロエ！ねえ、今週の土曜あいてる？桟橋のほうで最高な港マーケットがあるんだけど、そこのシナモンロール9時には売り切れちゃうの！',
+            fastSpeech: true
+          },
+          {
+            sceneNum: 2,
+            scenePill: 'EP.01 · Scene 2 / 3 · 2階のリビング',
+            sceneTitle: '早口で聞き取れなかった！どうする？',
+            sceneSubtitle: '【今日の型 2】リアルな会話で一番大事な「聞き返すサバイバル表現」。',
+            type: 'choice',
+            speaker: 'chloe',
+            prompt: 'クロエがすごく早口だった！気まずくならずに「もう一度ゆっくり言ってもらえる？」と聞き返してみよう。',
+            targetPhraseId: 'p2',
+            bondChar: 'chloe',
+            choices: [
+              {
+                en: 'Sorry, could you say that again? A bit slower, please.',
+                jp: 'ごめん、もう一度言ってもらえる？もう少しゆっくりお願い。',
+                replyEn: "Oops, sorry! I always talk way too fast when I'm excited. Let's go to the harbor market this Saturday!",
+                replyJp: 'あはは、ごめん！テンション上がるとすぐ早口になっちゃって。今週の土曜、一緒に港マーケットに行こうって言ったの！',
+                bondGain: 15
+              },
+              {
+                en: 'Haha, sorry, could you say that again? I missed the last part.',
+                jp: 'はは、ごめん、もう一度いい？最後の部分を聞き逃しちゃって。',
+                replyEn: 'My bad! I said the cinnamon rolls at the harbor market sell out super fast. We should totally go together!',
+                replyJp: 'ごめんごめん！港マーケットのシナモンロールがすぐ売り切れちゃうって言ったの。絶対一緒に行こうね！',
+                bondGain: 15
+              }
+            ]
+          },
+          {
+            sceneNum: 2,
+            scenePill: 'EP.01 · Scene 2 / 3 · 2階のリビング',
+            sceneTitle: 'クロエの誘いに乗ってみよう',
+            sceneSubtitle: '聞き返したおかげで、むしろ会話が弾んだ。',
+            type: 'dialogue',
+            speaker: 'chloe',
+            en: 'Anyway, you must be starving. Noah is still downstairs at the cafe—he makes the best latte in town. Go grab a drink!',
+            jp: 'それはそうと、お腹すいてるでしょ？ノアがまだ1階のカフェにいるよ。この街で一番おいしいラテを淹れるんだ。一杯飲んできなよ！'
+          },
+          {
+            sceneNum: 2,
+            scenePill: 'EP.01 · Scene 2 / 3 · 2階のリビング',
+            sceneTitle: '新しい型とロアをノートに記録した！',
+            sceneSubtitle: 'クロエの「港マーケット裏リスト」が生活ノートに追加された。',
+            type: 'milestone',
+            phraseId: 'p2',
+            loreId: 'lore2',
+            charId: 'chloe',
+            note: 'ネイティブや留学生は普通に早口です。"Sorry, could you say that again?" を笑顔で言えれば、会話は止まらずにむしろ距離が縮まります。'
+          },
+
+          // Scene 3: Cafe & Noah + Mystery hook
+          {
+            sceneNum: 3,
+            scenePill: 'EP.01 · Scene 3 / 3 · 1階の海辺カフェ',
+            sceneTitle: '潮風のカフェと、壁の古い写真',
+            sceneSubtitle: '1階へ降りると、挽きたてのコーヒーの香りと、少しクールなバリスタが出迎えた。',
+            type: 'dialogue',
+            speaker: 'noah',
+            en: "Evening. You're the new one upstairs, right? I'm Noah. What can I get for you?",
+            jp: 'こんばんは。2階の新しい住人だよね？ノアだよ。何にしようか？'
+          },
+          {
+            sceneNum: 3,
+            scenePill: 'EP.01 · Scene 3 / 3 · 1階の海辺カフェ',
+            sceneTitle: 'カフェで注文をカスタマイズしてみよう',
+            sceneSubtitle: '【今日の型 3】「普通のミルクの代わりにオーツミルク」をスマートに頼む！',
+            type: 'choice',
+            speaker: 'noah',
+            prompt: 'カフェラテを頼みたいけれど、普通のミルクの代わりにオーツミルクに変えてほしい。どう伝える？',
+            targetPhraseId: 'p3',
+            bondChar: 'noah',
+            choices: [
+              {
+                en: 'A latte, please. Could I get oat milk instead of regular milk?',
+                jp: 'ラテをお願いします。普通のミルクの代わりにオーツミルクにできますか？',
+                replyEn: "Sure thing. Good choice—oat milk goes really well with today's beans. Take a seat by the window.",
+                replyJp: 'もちろん。いい選択だね、今日の豆はオーツミルクとすごく合うよ。窓際の席で待ってて。',
+                bondGain: 15
+              },
+              {
+                en: 'Could I get an iced latte with oat milk instead of regular milk?',
+                jp: '普通のミルクの代わりにオーツミルクで、アイスラテをもらえますか？',
+                replyEn: "Got it. Coming right up. You've got a nice accent, by the way.",
+                replyJp: '了解、すぐ作るよ。ところで、いい感じの英語を話すね。',
+                bondGain: 15
+              }
+            ]
+          },
+          {
+            sceneNum: 3,
+            scenePill: 'EP.01 · Scene 3 / 3 · 1階の海辺カフェ',
+            sceneTitle: '日常に紛れ込んだ、小さな謎',
+            sceneSubtitle: 'ノアがラテを運んできたとき、カウンター奥のモノクロ写真に目が留まった。',
+            type: 'dialogue',
+            speaker: 'noah',
+            en: "Oh, you noticed that old photo? I found it in the attic last week. It's from 1996... and there's a strange note written on the back.",
+            jp: 'おっ、その古い写真に気づいた？先週、屋根裏で見つけたんだ。1996年の写真なんだけど……裏に変なメモが書いてあってね。'
+          },
+          {
+            sceneNum: 3,
+            scenePill: 'EP.01 · Scene 3 / 3 · 1階の海辺カフェ',
+            sceneTitle: '日常に紛れ込んだ、小さな謎',
+            sceneSubtitle: 'ノアが少しだけ微笑み、声を潜めて続ける。',
+            type: 'dialogue',
+            speaker: 'noah',
+            en: '"Meet me where the fog clears." Pretty mysterious, right? Once you settle in, maybe you can help me figure out where it was taken.',
+            jp: '『霧が晴れる場所で会おう』だって。ちょっとミステリアスだろ？落ち着いたらさ、どこで撮られた写真なのか一緒に探してくれない？'
+          },
+          {
+            sceneNum: 3,
+            scenePill: 'EPISODE 01 COMPLETE',
+            sceneTitle: '第1話「海辺の丘に到着」クリア！',
+            sceneSubtitle: '港町での新しい暮らしと、ささやかな謎が動き出した。',
+            type: 'complete',
+            epId: 'ep1',
+            unlockPhraseIds: ['p1', 'p2', 'p3'],
+            unlockLoreIds: ['lore2', 'lore3'],
+            loreBannerText: '「カフェの壁に飾られた1996年のモノクロ写真」が生活ノートで読めるようになりました！',
+            summaryText: '海辺のシェアハウスでの1日目が終わりました。3つの実用的な「型」を身につけ、壁の古い写真という小さな謎も浮かび上がっています。',
+            nextEpId: 'ep2'
+          }
+        ]
+      },
+
+      // EPISODE 02
+      ep2: {
+        id: 'ep2',
+        code: 'EP.02',
+        shortTitle: '土曜の港マーケット',
+        bgImg: './assets/bg_market.jpg',
+        jumps: [
+          { label: '1. 屋台', step: 0 },
+          { label: '2. 会計＆出会い', step: 4 },
+          { label: '3. 古道具屋', step: 8 }
+        ],
+        steps: [
+          // Scene 1: Morning Market & Cinnamon Roll Stall
+          {
+            sceneNum: 1,
+            scenePill: 'EP.02 · Scene 1 / 3 · 港マーケットの朝',
+            sceneTitle: '潮風と焼きたての香り',
+            sceneSubtitle: '土曜日の朝8時45分。クロエに連れられて賑やかな港マーケットへやってきた。',
+            type: 'dialogue',
+            speaker: 'narration',
+            ctaLabel: 'マーケットを歩く',
+            textJp: '青い海と漁船の向こうに、木製の露店がずらりと並んでいる。角のベーカリー屋台からは、甘いシナモンの湯気がふわりと漂ってきた。'
+          },
+          {
+            sceneNum: 1,
+            scenePill: 'EP.02 · Scene 1 / 3 · 港マーケットの朝',
+            sceneTitle: '9時売り切れの伝説の屋台',
+            sceneSubtitle: 'クロエが嬉しそうに屋台を指差す。',
+            type: 'dialogue',
+            speaker: 'chloe',
+            en: 'We made it just in time! Everything smells amazing, right? They have five flavors today—go ahead and ask what they recommend!',
+            jp: 'ギリギリ間に合ったね！全部めちゃくちゃいい匂いでしょ？今日は5種類もあるみたい、どれがおすすめか聞いてみなよ！'
+          },
+          {
+            sceneNum: 1,
+            scenePill: 'EP.02 · Scene 1 / 3 · 港マーケットの朝',
+            sceneTitle: '屋台で「おすすめ」を聞いてみよう',
+            sceneSubtitle: '【今日の型 4】海外の屋台やレストランで迷ったときの万能フレーズ！',
+            type: 'choice',
+            speaker: 'chloe',
+            prompt: 'ずらりと並んだ焼きたてのシナモンロール。お店の人（＆クロエ）に「おすすめはどれ？」と聞いてみよう！',
+            targetPhraseId: 'p4',
+            bondChar: 'chloe',
+            choices: [
+              {
+                en: 'Everything looks so good! What do you recommend?',
+                jp: '全部おいしそう！おすすめはどれですか？',
+                replyEn: 'Ooh, the baker says the honey-lemon roll is fresh out of the oven! And it goes really well with coffee.',
+                replyJp: 'わあ、お店の人いわくハニーレモン・ロールが焼きたてホヤホヤだって！コーヒーともすごく合うみたいだよ。',
+                bondGain: 15
+              },
+              {
+                en: 'What do you recommend for a first-timer?',
+                jp: '初めて食べるならどれがおすすめですか？',
+                replyEn: 'Good question! They recommend the classic cinnamon roll—fresh out of the oven right now!',
+                replyJp: 'いい質問！初めてなら王道のクラシック・シナモンロールがおすすめだって、ちょうど今焼き上がったばかり！',
+                bondGain: 15
+              }
+            ]
+          },
+          {
+            sceneNum: 1,
+            scenePill: 'EP.02 · Scene 1 / 3 · 港マーケットの朝',
+            sceneTitle: '新しい型をノートに記録した！',
+            sceneSubtitle: '第1話で覚えた "goes really well with" も会話に再登場！',
+            type: 'milestone',
+            phraseId: 'p4',
+            charId: 'chloe',
+            note: 'メニュー選びに迷ったら "What do you recommend?" の一言でOK！店員さんとの会話も自然と弾みます。'
+          },
+
+          // Scene 2: Payment & Meeting Sofia
+          {
+            sceneNum: 2,
+            scenePill: 'EP.02 · Scene 2 / 3 · 屋台のお会計',
+            sceneTitle: 'お会計と、頼れる先輩との出会い',
+            sceneSubtitle: 'シナモンロールを2つ注文。値段とカードが使えるか確認しよう。',
+            type: 'dialogue',
+            speaker: 'chloe',
+            en: "Let's get two! Wait—some stalls at this market are cash only. Better ask the price and if they take cards!",
+            jp: '2つ買おう！あ、このマーケットの屋台って現金のみのところもあるんだよね。値段とカード使えるか聞いたほうがいいよ！'
+          },
+          {
+            sceneNum: 2,
+            scenePill: 'EP.02 · Scene 2 / 3 · 屋台のお会計',
+            sceneTitle: '値段と支払い方法を聞いてみよう',
+            sceneSubtitle: '【今日の型 5】市場やカフェのお会計で毎日使えるサバイバル表現。',
+            type: 'choice',
+            speaker: 'sofia',
+            prompt: 'お会計で「これ2つでいくらですか？カードは使えますか？」とスマートに確認しよう！',
+            targetPhraseId: 'p5',
+            bondChar: 'sofia',
+            choices: [
+              {
+                en: "I'll take two, please. How much is this? Do you take cards?",
+                jp: '2つください。いくらですか？カードは使えますか？',
+                replyEn: 'Smooth! Fancy running into you here, Chloe! And you must be the new housemate—I am Sofia.',
+                replyJp: 'スマートな注文ね！こんなところで会うなんて、クロエ！それにあなたが新しいハウスメイトね、私はソフィアよ。',
+                bondGain: 15
+              },
+              {
+                en: 'How much for two of these? Also, do you take cards?',
+                jp: 'これ2つでいくらですか？あと、カードは使えますか？',
+                replyEn: 'Nice English! Oh, hey Chloe—fancy running into you here! I am Sofia, a friend of Liam.',
+                replyJp: 'いい感じの英語ね！あ、クロエ、ここでばったり会うなんて！私はリアムの友人のソフィアよ。',
+                bondGain: 15
+              }
+            ]
+          },
+          {
+            sceneNum: 2,
+            scenePill: 'EP.02 · Scene 2 / 3 · 屋台のお会計',
+            sceneTitle: '街に詳しい先輩・ソフィア',
+            sceneSubtitle: '後ろに並んでいた穏やかな女性が笑顔で話しかけてくれた。',
+            type: 'dialogue',
+            speaker: 'sofia',
+            en: 'Welcome to Port Halcyon! If you ever need help with shopping, buses, or finding hidden spots in town, just ask me anytime.',
+            jp: 'Port Halcyonへようこそ！買い物やバスの乗り方、街の穴場スポット探しで困ったらいつでも私に聞いてね。'
+          },
+          {
+            sceneNum: 2,
+            scenePill: 'EP.02 · Scene 2 / 3 · 屋台のお会計',
+            sceneTitle: '新しい型をノートに記録した！',
+            sceneSubtitle: 'ソフィアが「住人・街」タブに追加された！',
+            type: 'milestone',
+            phraseId: 'p5',
+            charId: 'sofia',
+            note: '「カード使えますか？」は "Do you take cards?" が一番短くてネイティブらしい表現。屋台や個人店ですぐ役立ちます。'
+          },
+
+          // Scene 3: Antique Stall & Mystery Clue
+          {
+            sceneNum: 3,
+            scenePill: 'EP.02 · Scene 3 / 3 · アンティーク露店',
+            sceneTitle: '古道具屋で見つけた「1996年の手がかり」',
+            sceneSubtitle: 'ソフィアと一緒にアンティーク露店を覗くと、見覚えのある文字が目に飛び込んできた。',
+            type: 'dialogue',
+            speaker: 'narration',
+            ctaLabel: 'ポストカードを手に取る',
+            textJp: '木箱に並んだ古いポストカードの1枚に、『Halcyon Books & Film — 1996』というスタンプが押されている。第1話でノアが見せてくれた屋根裏の写真と同じ年号だ！'
+          },
+          {
+            sceneNum: 3,
+            scenePill: 'EP.02 · Scene 3 / 3 · アンティーク露店',
+            sceneTitle: 'ソフィアに古書店の場所を尋ねてみよう',
+            sceneSubtitle: '【今日の型 6】道案内でも謎解きでも使える「〜はどこか知っていますか？」。',
+            type: 'choice',
+            speaker: 'sofia',
+            prompt: '街に詳しいソフィアに「ハルシオン古書店がどこにあるか知っていますか？」と聞いてみよう！',
+            targetPhraseId: 'p6',
+            bondChar: 'sofia',
+            choices: [
+              {
+                en: 'Hey Sofia, do you know where Halcyon Books is?',
+                jp: 'ねえソフィア、ハルシオン古書店がどこにあるか知ってる？',
+                replyEn: 'Halcyon Books? Sure! It is right around the corner from the old lighthouse. Liam actually used to go there all the time.',
+                replyJp: 'ハルシオン古書店？もちろん！古い灯台のすぐそこの角を曲がったところよ。実は昔、リアムもよく通っていたみたい。',
+                bondGain: 15
+              },
+              {
+                en: 'Excuse me, do you know where Halcyon Books is? I saw this old stamp.',
+                jp: 'あの、ハルシオン古書店ってどこか知ってる？この古いスタンプを見つけて。',
+                replyEn: 'Whoa, that stamp is from the 90s! The shop is right around the corner from the cape lighthouse. Liam used to visit there a lot.',
+                replyJp: 'わあ、90年代のスタンプじゃない！そのお店は岬の灯台のすぐ近くよ。昔リアムがよく通っていた場所なの。',
+                bondGain: 15
+              }
+            ]
+          },
+          {
+            sceneNum: 3,
+            scenePill: 'EP.02 · Scene 3 / 3 · アンティーク露店',
+            sceneTitle: 'リアムの過去と古い写真が繋がった',
+            sceneSubtitle: 'クロエも目を輝かせて身を乗り出す。',
+            type: 'dialogue',
+            speaker: 'chloe',
+            en: 'Wait, Liam used to go there?! We have to tell Noah! Maybe we can go check out the lighthouse bookshop next weekend!',
+            jp: 'えっ、リアムが昔通ってたの！？ノアにも教えなきゃ！次の週末、みんなで灯台の古書店に行ってみようよ！'
+          },
+          {
+            sceneNum: 3,
+            scenePill: 'EPISODE 02 COMPLETE',
+            sceneTitle: '第2話「土曜の港マーケット」クリア！',
+            sceneSubtitle: '買い物の実用英語を習得し、物語は「岬の古書店」へと動き出した。',
+            type: 'complete',
+            epId: 'ep2',
+            unlockPhraseIds: ['p4', 'p5', 'p6'],
+            unlockLoreIds: ['lore4'],
+            loreBannerText: '「岬の古書店『Halcyon Books』とリアムの昔話」が生活ノートに解放されました！',
+            summaryText: '土曜朝の港マーケットで、おすすめを聞く・値段とカードを確認する・場所を尋ねるという3つの超実用パターンを習得しました。次は岬の灯台と古書店が待っています。',
+            nextEpId: null
+          }
+        ]
+      }
+    };
 
     const TOWN_SPOTS = [
-      { id: 'spot1', name: '丘のシェアハウス『The Lighthouse』', area: 'EP.01', status: 'unlocked', desc: '到着の挨拶・ルームメイトとの日常会話', icon: 'home' },
-      { id: 'spot2', name: '1階の海辺カフェ', area: 'EP.01', status: 'unlocked', desc: 'ドリンク注文・ミルク変更などのカスタマイズ', icon: 'coffee' },
-      { id: 'spot3', name: '土曜の港マーケット', area: 'EP.02 予告', status: 'locked', desc: 'クロエと買い物・値段を聞く・おすすめを尋ねる', icon: 'shopping-bag' },
-      { id: 'spot4', name: '岬の古い灯台と古書店', area: 'EP.03 予告（ミステリー回）', status: 'locked', desc: 'ノアと1996年の写真の場所を探す・道案内と質問', icon: 'camera' }
-    ];
-
-    // Story Script Steps (0..13)
-    const STORY_STEPS = [
-      // Scene 1: Arrival & Liam
-      {
-        sceneNum: 1,
-        scenePill: 'Scene 1 / 3 · シェアハウスの玄関',
-        sceneTitle: '夕暮れの丘の上、新しい暮らしの始まり',
-        sceneSubtitle: '潮風の吹く坂道を登りきると、温かい灯りのともる木造のシェアハウスが現れた。',
-        type: 'dialogue',
-        speaker: 'narration',
-        textJp: '空港からの長旅を終え、海を見下ろす港町 Port Halcyon に到着した。重いスーツケースを引いて玄関のベルを鳴らすと、中から穏やかな笑顔の男性が出てくる。'
-      },
-      {
-        sceneNum: 1,
-        scenePill: 'Scene 1 / 3 · シェアハウスの玄関',
-        sceneTitle: '夕暮れの丘の上、新しい暮らしの始まり',
-        sceneSubtitle: 'オーナーのリアムが玄関まで迎えに出てきてくれた。',
-        type: 'dialogue',
-        speaker: 'liam',
-        en: 'Hey there! Welcome to The Lighthouse. You must be our new housemate. Did you just arrive?',
-        jp: 'やあ！『ザ・ライトハウス』へようこそ。新しいルームメイトだね。今着いたばかり？'
-      },
-      {
-        sceneNum: 1,
-        scenePill: 'Scene 1 / 3 · シェアハウスの玄関',
-        sceneTitle: 'リアムに返事をしてみよう',
-        sceneSubtitle: '【今日の型 1】「今ちょうどここに着いたところです」を伝えてみよう。',
-        type: 'choice',
-        speaker: 'liam',
-        prompt: 'リアムに「はい、今ちょうど着いたところです！」と自然に返してみよう。',
-        targetPhraseId: 'p1',
-        bondChar: 'liam',
-        choices: [
-          {
-            en: 'Yeah, I just got here! Nice to meet you.',
-            jp: 'はい、今ちょうど着いたところです！はじめまして。',
-            isBest: true,
-            replyEn: 'Nice to meet you too! I\'m Liam. You look a little tired—come on in, I\'ll take your bag.',
-            replyJp: 'こちらこそはじめまして！僕はリアムだよ。少し疲れてるね、中へどうぞ。荷物は持つよ。',
-            bondGain: 15
-          },
-          {
-            en: 'Yes, I just got here. It was a long flight!',
-            jp: 'はい、今着いたところです。長いフライトでした！',
-            isBest: true,
-            replyEn: 'I bet! Welcome to Port Halcyon. Come inside and catch your breath.',
-            replyJp: 'それは大変だったね！Port Halcyonへようこそ。中に入って一息ついて。',
-            bondGain: 15
-          }
-        ]
-      },
-      {
-        sceneNum: 1,
-        scenePill: 'Scene 1 / 3 · シェアハウスの玄関',
-        sceneTitle: '新しい型をノートに記録した！',
-        sceneSubtitle: 'リアムとの距離が少し縮まった。',
-        type: 'milestone',
-        phraseId: 'p1',
-        charId: 'liam',
-        note: '「たった今着いた」は "I just got here." だけでOK！旅行でも留学でも初日に必ず使える万能フレーズです。'
-      },
-
-      // Scene 2: Living room & Chloe
-      {
-        sceneNum: 2,
-        scenePill: 'Scene 2 / 3 · 2階のリビング',
-        sceneTitle: '嵐のようなルームメイト',
-        sceneSubtitle: '階段を上がると、マグカップを持った元気な女の子が勢いよく飛び出してきた。',
-        type: 'dialogue',
-        speaker: 'chloe',
-        en: 'Oh! You\'re the new housemate! I\'m Chloe! Wait—are you free this Saturday? There\'s this amazing harbor market down by the pier and their cinnamon rolls sell out by nine!',
-        jp: 'あっ！新しいハウスメイトだよね！私クロエ！ねえ、今週の土曜あいてる？桟橋のほうで最高な港マーケットがあるんだけど、そこのシナモンロール9時には売り切れちゃうの！',
-        fastSpeech: true
-      },
-      {
-        sceneNum: 2,
-        scenePill: 'Scene 2 / 3 · 2階のリビング',
-        sceneTitle: '早口で聞き取れなかった！どうする？',
-        sceneSubtitle: '【今日の型 2】リアルな会話で一番大事な「聞き返すサバイバル表現」。',
-        type: 'choice',
-        speaker: 'chloe',
-        prompt: 'クロエがすごく早口だった！気まずくならずに「もう一度ゆっくり言ってもらえる？」と聞き返してみよう。',
-        targetPhraseId: 'p2',
-        bondChar: 'chloe',
-        choices: [
-          {
-            en: 'Sorry, could you say that again? A bit slower, please.',
-            jp: 'ごめん、もう一度言ってもらえる？もう少しゆっくりお願い。',
-            isBest: true,
-            replyEn: 'Oops, sorry! I always talk way too fast when I\'m excited. Let\'s go to the harbor market this Saturday!',
-            replyJp: 'あはは、ごめん！テンション上がるとすぐ早口になっちゃって。今週の土曜、一緒に港マーケットに行こうって言ったの！',
-            bondGain: 15
-          },
-          {
-            en: 'Haha, sorry, could you say that again? I missed the last part.',
-            jp: 'はは、ごめん、もう一度いい？最後の部分を聞き逃しちゃって。',
-            isBest: true,
-            replyEn: 'My bad! I said the cinnamon rolls at the harbor market sell out super fast. We should totally go together!',
-            replyJp: 'ごめんごめん！港マーケットのシナモンロールがすぐ売り切れちゃうって言ったの。絶対一緒に行こうね！',
-            bondGain: 15
-          }
-        ]
-      },
-      {
-        sceneNum: 2,
-        scenePill: 'Scene 2 / 3 · 2階のリビング',
-        sceneTitle: 'クロエの誘いに乗ってみよう',
-        sceneSubtitle: '聞き返したおかげで、むしろ会話が弾んだ。',
-        type: 'dialogue',
-        speaker: 'chloe',
-        en: 'Anyway, you must be starving. Noah is still downstairs at the cafe—he makes the best latte in town. Go grab a drink!',
-        jp: 'それはそうと、お腹すいてるでしょ？ノアがまだ1階のカフェにいるよ。この街で一番おいしいラテを淹れるんだ。一杯飲んできなよ！'
-      },
-      {
-        sceneNum: 2,
-        scenePill: 'Scene 2 / 3 · 2階のリビング',
-        sceneTitle: '新しい型とロアをノートに記録した！',
-        sceneSubtitle: 'クロエの「港マーケット裏リスト」が生活ノートに追加された。',
-        type: 'milestone',
-        phraseId: 'p2',
-        loreId: 'lore2',
-        charId: 'chloe',
-        note: 'ネイティブや留学生は普通に早口です。"Sorry, could you say that again?" を笑顔で言えれば、会話は止まらずにむしろ距離が縮まります。'
-      },
-
-      // Scene 3: Cafe & Noah + Mystery hook
-      {
-        sceneNum: 3,
-        scenePill: 'Scene 3 / 3 · 1階の海辺カフェ',
-        sceneTitle: '潮風のカフェと、壁の古い写真',
-        sceneSubtitle: '1階へ降りると、挽きたてのコーヒーの香りと、少しクールなバリスタが出迎えた。',
-        type: 'dialogue',
-        speaker: 'noah',
-        en: 'Evening. You\'re the new one upstairs, right? I\'m Noah. What can I get for you?',
-        jp: 'こんばんは。2階の新しい住人だよね？ノアだよ。何にしようか？'
-      },
-      {
-        sceneNum: 3,
-        scenePill: 'Scene 3 / 3 · 1階の海辺カフェ',
-        sceneTitle: 'カフェで注文をカスタマイズしてみよう',
-        sceneSubtitle: '【今日の型 3】「普通のミルクの代わりにオーツミルク」をスマートに頼む！',
-        type: 'choice',
-        speaker: 'noah',
-        prompt: 'カフェラテを頼みたいけれど、普通のミルクの代わりにオーツミルクに変えてほしい。どう伝える？',
-        targetPhraseId: 'p3',
-        bondChar: 'noah',
-        choices: [
-          {
-            en: 'A latte, please. Could I get oat milk instead of regular milk?',
-            jp: 'ラテをお願いします。普通のミルクの代わりにオーツミルクにできますか？',
-            isBest: true,
-            replyEn: 'Sure thing. Good choice—oat milk goes really well with today\'s beans. Take a seat by the window.',
-            replyJp: 'もちろん。いい選択だね、今日の豆はオーツミルクとすごく合うよ。窓際の席で待ってて。',
-            bondGain: 15
-          },
-          {
-            en: 'Could I get an iced latte with oat milk instead of regular milk?',
-            jp: '普通のミルクの代わりにオーツミルクで、アイスラテをもらえますか？',
-            isBest: true,
-            replyEn: 'Got it. Coming right up. You\'ve got a nice accent, by the way.',
-            replyJp: '了解、すぐ作るよ。ところで、いい感じの英語を話すね。',
-            bondGain: 15
-          }
-        ]
-      },
-      {
-        sceneNum: 3,
-        scenePill: 'Scene 3 / 3 · 1階の海辺カフェ',
-        sceneTitle: '日常に紛れ込んだ、小さな謎',
-        sceneSubtitle: 'ノアがラテを運んできたとき、カウンター奥のモノクロ写真に目が留まった。',
-        type: 'dialogue',
-        speaker: 'noah',
-        en: 'Oh, you noticed that old photo? I found it in the attic last week. It\'s from 1996... and there\'s a strange note written on the back.',
-        jp: 'おっ、その古い写真に気づいた？先週、屋根裏で見つけたんだ。1996年の写真なんだけど……裏に変なメモが書いてあってね。'
-      },
-      {
-        sceneNum: 3,
-        scenePill: 'Scene 3 / 3 · 1階の海辺カフェ',
-        sceneTitle: '日常に紛れ込んだ、小さな謎',
-        sceneSubtitle: 'ノアが少しだけ微笑み、声を潜めて続ける。',
-        type: 'dialogue',
-        speaker: 'noah',
-        en: '"Meet me where the fog clears." Pretty mysterious, right? Once you settle in, maybe you can help me figure out where it was taken.',
-        jp: '『霧が晴れる場所で会おう』だって。ちょっとミステリアスだろ？落ち着いたらさ、どこで撮られた写真なのか一緒に探してくれない？'
-      },
-      {
-        sceneNum: 3,
-        scenePill: 'EPISODE 01 COMPLETE',
-        sceneTitle: '第1話「海辺の丘に到着」クリア！',
-        sceneSubtitle: '港町での新しい暮らしと、ささやかな謎が動き出した。',
-        type: 'complete'
-      }
+      { id: 'spot1', name: '丘のシェアハウス『The Lighthouse』', area: 'EP.01', unlockedEp: 'ep1', desc: '到着の挨拶・ルームメイトとの日常会話', icon: 'home' },
+      { id: 'spot2', name: '1階の海辺カフェ', area: 'EP.01', unlockedEp: 'ep1', desc: 'ドリンク注文・ミルク変更などのカスタマイズ', icon: 'coffee' },
+      { id: 'spot3', name: '土曜の港マーケット', area: 'EP.02 公開中', unlockedEp: 'ep2', desc: 'クロエと買い物・おすすめや値段を聞く・ソフィアと出会う', icon: 'shopping-bag' },
+      { id: 'spot4', name: '岬の古い灯台と古書店', area: 'EP.03 予告（ミステリー回）', unlockedEp: 'ep3', desc: 'ノアと1996年の写真の謎を追う・道案内と昔話', icon: 'camera' }
     ];
 
     // ===== APP STATE =====
     const DEFAULT_STATE = {
       activeTab: 'story',
+      currentEp: 'ep1',
       notebookSubtab: 'phrases',
-      stepIndex: 0,
-      chosenReply: null, // { choice, stepIndex }
+      epSteps: { ep1: 0, ep2: 0 },
+      chosenReply: null,
       unlockedPhrases: [],
       unlockedLore: ['lore1'],
-      bonds: { liam: 10, chloe: 10, noah: 5 },
+      bonds: { liam: 10, chloe: 10, noah: 5, sofia: 5 },
       ep1Completed: false,
+      ep2Completed: false,
       speechRate: 1.0,
       showJp: true,
+      dojoEpFilter: 'all',
       dojoPatternIdx: 0,
       dojoSlotIdx: 0,
       dojoScore: 0,
@@ -916,11 +1292,18 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { ...DEFAULT_STATE };
+        if (!raw) return { ...DEFAULT_STATE, epSteps: { ...DEFAULT_STATE.epSteps }, bonds: { ...DEFAULT_STATE.bonds } };
         const parsed = JSON.parse(raw);
+        const epSteps = {
+          ep1: typeof parsed.stepIndex === 'number' ? parsed.stepIndex : 0,
+          ep2: 0,
+          ...(parsed.epSteps || {})
+        };
         return {
           ...DEFAULT_STATE,
           ...parsed,
+          currentEp: parsed.currentEp && EPISODES[parsed.currentEp] ? parsed.currentEp : 'ep1',
+          epSteps,
           bonds: { ...DEFAULT_STATE.bonds, ...(parsed.bonds || {}) },
           unlockedPhrases: Array.isArray(parsed.unlockedPhrases) ? parsed.unlockedPhrases : [],
           unlockedLore: Array.isArray(parsed.unlockedLore) ? parsed.unlockedLore : ['lore1'],
@@ -928,7 +1311,7 @@
           savedVocabIds: Array.isArray(parsed.savedVocabIds) ? parsed.savedVocabIds : []
         };
       } catch (e) {
-        return { ...DEFAULT_STATE };
+        return { ...DEFAULT_STATE, epSteps: { ...DEFAULT_STATE.epSteps }, bonds: { ...DEFAULT_STATE.bonds } };
       }
     }
 
@@ -941,6 +1324,19 @@
     }
 
     let state = loadState();
+
+    function getCurrentEpisode() {
+      return EPISODES[state.currentEp] || EPISODES.ep1;
+    }
+
+    function getCurrentStepIndex() {
+      return state.epSteps[state.currentEp] || 0;
+    }
+
+    function setCurrentStepIndex(idx) {
+      const ep = getCurrentEpisode();
+      state.epSteps[state.currentEp] = Math.max(0, Math.min(ep.steps.length - 1, idx));
+    }
 
     // ===== SPEECH SYNTHESIS =====
     function speakEnglish(text, rateOverride) {
@@ -990,6 +1386,7 @@
         state.unlockedLore.push(id);
       }
     }
+
     function escapeRegex(str) {
       return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
@@ -997,7 +1394,6 @@
     function formatEnglishWithVocab(text) {
       if (!text) return '';
       let html = text;
-      // Sort by length descending so longer phrases match before shorter words
       const sorted = [...VOCAB_GLOSSARY].sort((a, b) => b.match.length - a.match.length);
       const placeholders = [];
       sorted.forEach((v) => {
@@ -1111,6 +1507,8 @@
 
     // ===== RENDERERS =====
     function renderHeaderControls() {
+      const ep = getCurrentEpisode();
+      document.getElementById('header-ep-subtitle').textContent = `${ep.code} ${ep.shortTitle}`;
       document.getElementById('speed-label').textContent = state.speechRate === 1.0 ? '1.0x' : '0.8x';
       document.getElementById('jp-label').textContent = state.showJp ? '訳ON' : '訳OFF';
 
@@ -1152,13 +1550,71 @@
     }
 
     function renderStory() {
-      const step = STORY_STEPS[state.stepIndex] || STORY_STEPS[0];
+      // Episode switcher
+      const epSwitcher = document.getElementById('episode-switcher');
+      epSwitcher.innerHTML = Object.values(EPISODES).map(ep => {
+        const isActive = ep.id === state.currentEp;
+        const isDone = ep.id === 'ep1' ? state.ep1Completed : state.ep2Completed;
+        return `
+          <button data-ep-select="${ep.id}" type="button" class="ep-select-btn text-left px-3.5 py-2.5 rounded-xl border-2 transition flex items-center justify-between gap-2 ${
+            isActive
+              ? 'border-amber-500 bg-white shadow-sm'
+              : 'border-amber-900/10 bg-white/60 hover:bg-white hover:border-amber-300'
+          }">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold ${isActive ? 'text-amber-700' : 'text-slate-500'}">${ep.code}</span>
+                ${ep.id === 'ep2' && !state.ep2Completed ? '<span class="px-1.5 py-0.2 rounded bg-rose-500 text-white text-[9px] font-bold">NEW</span>' : ''}
+              </div>
+              <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">${ep.shortTitle}</div>
+            </div>
+            ${isDone
+              ? '<span class="shrink-0 w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>'
+              : `<span class="shrink-0 w-6 h-6 rounded-full ${isActive ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-400'} flex items-center justify-center"><i data-lucide="play" class="w-3 h-3"></i></span>`
+            }
+          </button>
+        `;
+      }).join('');
+
+      epSwitcher.querySelectorAll('.ep-select-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextEp = btn.dataset.epSelect;
+          if (nextEp !== state.currentEp) {
+            state.currentEp = nextEp;
+            state.chosenReply = null;
+            state.activeVocabId = null;
+            saveState();
+            renderAll();
+          }
+        });
+      });
+
+      const ep = getCurrentEpisode();
+      const stepIdx = getCurrentStepIndex();
+      const step = ep.steps[stepIdx] || ep.steps[0];
+
+      document.getElementById('scene-bg-img').src = ep.bgImg;
       document.getElementById('scene-pill').textContent = step.scenePill;
       document.getElementById('scene-title').textContent = step.sceneTitle;
       document.getElementById('scene-subtitle').textContent = step.sceneSubtitle;
 
-      const pct = Math.round(((state.stepIndex + 1) / STORY_STEPS.length) * 100);
+      const pct = Math.round(((stepIdx + 1) / ep.steps.length) * 100);
       document.getElementById('story-progress-bar').style.width = pct + '%';
+
+      // Chapter jump buttons
+      const jumpWrap = document.getElementById('chapter-jumps');
+      jumpWrap.innerHTML = `<span>チャプター移動:</span>` + ep.jumps.map(j => `
+        <button data-jump="${j.step}" type="button" class="jump-btn px-2.5 py-1 rounded-md border border-slate-200 bg-white hover:bg-amber-50 hover:border-amber-300 transition">${j.label}</button>
+      `).join('');
+      jumpWrap.querySelectorAll('.jump-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setCurrentStepIndex(Number(btn.dataset.jump));
+          state.chosenReply = null;
+          state.activeVocabId = null;
+          saveState();
+          renderAll();
+        });
+      });
 
       const stage = document.getElementById('story-stage');
       stage.classList.remove('scene-fade');
@@ -1170,13 +1626,13 @@
           stage.innerHTML = `
             <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-4 sm:p-5 text-slate-700 leading-relaxed text-sm sm:text-base">
               <div class="text-xs font-semibold text-amber-800 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                <i data-lucide="feather" class="w-3.5 h-3.5"></i> Prologue
+                <i data-lucide="feather" class="w-3.5 h-3.5"></i> Scene Intro
               </div>
               <p>${step.textJp}</p>
             </div>
             <div class="flex justify-end">
               <button id="btn-next-step" type="button" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#182334] hover:bg-slate-800 text-amber-100 font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition">
-                <span>玄関のドアが開く</span>
+                <span>${step.ctaLabel || '次へ進む'}</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </button>
             </div>
@@ -1210,7 +1666,7 @@
                 </div>
                 ${renderInlineVocabCard()}
                 <div class="flex items-center justify-between gap-2 pt-1">
-                  ${state.stepIndex > 0 ? '<button id="btn-prev-step" type="button" class="px-4 py-3 rounded-xl text-xs sm:text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition shrink-0">戻る</button>' : '<span></span>'}
+                  ${stepIdx > 0 ? '<button id="btn-prev-step" type="button" class="px-4 py-3 rounded-xl text-xs sm:text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition shrink-0">戻る</button>' : '<span></span>'}
                   <button id="btn-next-step" type="button" class="flex-1 sm:flex-initial px-6 py-3 rounded-xl bg-[#182334] hover:bg-slate-800 text-amber-100 font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition">
                     <span>次へ</span>
                     <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -1223,7 +1679,7 @@
         }
       } else if (step.type === 'choice') {
         const char = CHARACTERS[step.speaker];
-        const answered = state.chosenReply && state.chosenReply.stepIndex === state.stepIndex;
+        const answered = state.chosenReply && state.chosenReply.epId === state.currentEp && state.chosenReply.stepIndex === stepIdx;
 
         if (!answered) {
           stage.innerHTML = `
@@ -1241,7 +1697,7 @@
                     <div class="text-sm sm:text-base font-semibold text-slate-900 group-hover:text-amber-950">${c.en}</div>
                     ${state.showJp ? `<div class="text-xs text-slate-500 mt-1">${c.jp}</div>` : ''}
                   </button>
-                  <button data-speak-choice="${idx}" type="button" class="speak-choice-btn shrink-0 w-9 h-9 rounded-full bg-slate-100 hover:bg-amber-200 text-slate-700 flex items-center justify-center transition" title="発音を確認">
+                  <button data-speak-choice="${idx}" type="button" class="speak-choice-btn shrink-0 w-10 h-10 rounded-full bg-slate-100 hover:bg-amber-200 text-slate-700 flex items-center justify-center transition" title="発音を確認">
                     <i data-lucide="volume-2" class="w-4 h-4"></i>
                   </button>
                 </div>
@@ -1252,7 +1708,7 @@
             btn.addEventListener('click', () => {
               const idx = Number(btn.dataset.choiceIdx);
               const picked = step.choices[idx];
-              state.chosenReply = { stepIndex: state.stepIndex, choice: picked };
+              state.chosenReply = { epId: state.currentEp, stepIndex: stepIdx, choice: picked };
               unlockPhrase(step.targetPhraseId);
               state.bonds[step.bondChar] = (state.bonds[step.bondChar] || 0) + picked.bondGain;
               saveState();
@@ -1287,7 +1743,7 @@
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between gap-2 mb-1">
                     <span class="font-bold text-sm text-slate-800">${char.name}</span>
-                    <button id="btn-speak-reply" type="button" class="w-8 h-8 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 flex items-center justify-center transition" title="返答を聴く">
+                    <button id="btn-speak-reply" type="button" class="w-9 h-9 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 flex items-center justify-center transition" title="返答を聴く">
                       <i data-lucide="volume-2" class="w-4 h-4"></i>
                     </button>
                   </div>
@@ -1319,7 +1775,7 @@
 
         stage.innerHTML = `
           <div class="rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50/60 border border-amber-300/70 p-4 sm:p-5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500 text-white text-xs font-bold">
                 <i data-lucide="bookmark-check" class="w-3.5 h-3.5"></i> 新しい「型」を生活ノートに記録！
               </span>
@@ -1353,6 +1809,7 @@
         document.getElementById('btn-speak-chunk').addEventListener('click', () => speakEnglish(phrase.example));
         document.getElementById('btn-try-dojo-now').addEventListener('click', () => {
           const pIdx = PHRASES.findIndex(p => p.id === phrase.id);
+          state.dojoEpFilter = 'all';
           state.dojoPatternIdx = pIdx >= 0 ? pIdx : 0;
           state.dojoSlotIdx = 0;
           state.dojoQuizFeedback = null;
@@ -1361,32 +1818,30 @@
           renderAll();
         });
       } else if (step.type === 'complete') {
-        const firstClear = !state.ep1Completed;
-        unlockPhrase('p1');
-        unlockPhrase('p2');
-        unlockPhrase('p3');
-        unlockLore('lore2');
-        unlockLore('lore3');
-        state.ep1Completed = true;
+        const compKey = step.epId === 'ep1' ? 'ep1Completed' : 'ep2Completed';
+        const firstClear = !state[compKey];
+        step.unlockPhraseIds.forEach(unlockPhrase);
+        step.unlockLoreIds.forEach(unlockLore);
+        state[compKey] = true;
         saveState();
 
         if (firstClear && typeof confetti === 'function') {
           confetti({ particleCount: 70, spread: 65, origin: { y: 0.65 } });
         }
 
+        const epPhrases = PHRASES.filter(p => step.unlockPhraseIds.includes(p.id));
+
         stage.innerHTML = `
           <div class="text-center space-y-3 py-2">
             <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 mb-1">
               <i data-lucide="award" class="w-8 h-8"></i>
             </div>
-            <h2 class="font-serif-title text-2xl font-bold text-slate-900">Episode 01 クリア！</h2>
-            <p class="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-              海辺のシェアハウスでの1日目が終わりました。3つの実用的な「型」を身につけ、壁の古い写真という小さな謎も浮かび上がっています。
-            </p>
+            <h2 class="font-serif-title text-2xl font-bold text-slate-900">${ep.code} クリア！</h2>
+            <p class="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">${step.summaryText}</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            ${PHRASES.map(p => `
+            ${epPhrases.map(p => `
               <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3">
                 <div class="text-[11px] font-bold text-amber-800 mb-1">習得した型</div>
                 <div class="text-sm font-bold text-slate-900">${p.chunk}</div>
@@ -1398,22 +1853,39 @@
           <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-3.5 flex items-start gap-3">
             <i data-lucide="key-round" class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5"></i>
             <div class="text-xs sm:text-sm text-indigo-950">
-              <span class="font-bold">新ロア解放：</span>「カフェの壁に飾られた1996年のモノクロ写真」が生活ノートで読めるようになりました！
+              <span class="font-bold">新ロア解放：</span>${step.loreBannerText}
             </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-            <button id="btn-go-dojo" type="button" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition">
+            ${step.nextEpId ? `
+              <button id="btn-go-next-ep" type="button" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+                <span>第2話「土曜の港マーケット」へ進む</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            ` : ''}
+            <button id="btn-go-dojo" type="button" class="px-5 py-2.5 rounded-xl ${step.nextEpId ? 'bg-amber-100 hover:bg-amber-200 text-amber-950' : 'bg-amber-500 hover:bg-amber-600 text-white'} font-semibold text-sm flex items-center gap-2 shadow-sm transition">
               <i data-lucide="blocks" class="w-4 h-4"></i> 型の入れ替え道場で遊ぶ
             </button>
             <button id="btn-go-lore" type="button" class="px-5 py-2.5 rounded-xl bg-[#182334] hover:bg-slate-800 text-amber-100 font-semibold text-sm flex items-center gap-2 shadow-sm transition">
               <i data-lucide="notebook-pen" class="w-4 h-4"></i> 生活ノート＆ロアを見る
             </button>
             <button id="btn-replay-ep1" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium text-sm transition">
-              第1話をもう一回読む
+              この話をもう一回読む
             </button>
           </div>
         `;
+        const nextEpBtn = document.getElementById('btn-go-next-ep');
+        if (nextEpBtn) {
+          nextEpBtn.addEventListener('click', () => {
+            state.currentEp = step.nextEpId;
+            state.chosenReply = null;
+            state.activeVocabId = null;
+            saveState();
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
         document.getElementById('btn-go-dojo').addEventListener('click', () => {
           state.activeTab = 'dojo';
           saveState();
@@ -1426,8 +1898,9 @@
           renderAll();
         });
         document.getElementById('btn-replay-ep1').addEventListener('click', () => {
-          state.stepIndex = 0;
+          setCurrentStepIndex(0);
           state.chosenReply = null;
+          state.activeVocabId = null;
           saveState();
           renderAll();
         });
@@ -1436,8 +1909,8 @@
       const nextBtn = document.getElementById('btn-next-step');
       if (nextBtn) {
         nextBtn.addEventListener('click', () => {
-          if (state.stepIndex < STORY_STEPS.length - 1) {
-            state.stepIndex += 1;
+          if (stepIdx < ep.steps.length - 1) {
+            setCurrentStepIndex(stepIdx + 1);
             state.chosenReply = null;
             state.activeVocabId = null;
             saveState();
@@ -1448,8 +1921,8 @@
       const prevBtn = document.getElementById('btn-prev-step');
       if (prevBtn) {
         prevBtn.addEventListener('click', () => {
-          if (state.stepIndex > 0) {
-            state.stepIndex -= 1;
+          if (stepIdx > 0) {
+            setCurrentStepIndex(stepIdx - 1);
             state.chosenReply = null;
             state.activeVocabId = null;
             saveState();
@@ -1462,18 +1935,37 @@
 
     function renderDojo() {
       document.getElementById('dojo-score').textContent = String(state.dojoScore);
+
+      document.querySelectorAll('.dojo-ep-filter').forEach(btn => {
+        const isActive = btn.dataset.dojoEp === state.dojoEpFilter;
+        btn.className = 'dojo-ep-filter px-3 py-1.5 rounded-lg text-xs font-semibold transition ' + (
+          isActive
+            ? 'bg-[#182334] text-amber-200 shadow-sm'
+            : 'bg-white border border-slate-200 text-slate-600 hover:border-amber-300'
+        );
+      });
+
+      const filtered = state.dojoEpFilter === 'all'
+        ? PHRASES
+        : PHRASES.filter(p => p.ep === state.dojoEpFilter);
+
+      const currentGlobalPhrase = PHRASES[state.dojoPatternIdx] || PHRASES[0];
+      const selectedPhrase = filtered.some(p => p.id === currentGlobalPhrase.id) ? currentGlobalPhrase : filtered[0];
+      state.dojoPatternIdx = PHRASES.findIndex(p => p.id === selectedPhrase.id);
+
       const tabsEl = document.getElementById('dojo-pattern-tabs');
-      tabsEl.innerHTML = PHRASES.map((p, idx) => {
-        const active = idx === state.dojoPatternIdx;
+      tabsEl.innerHTML = filtered.map((p) => {
+        const globalIdx = PHRASES.findIndex(x => x.id === p.id);
+        const active = globalIdx === state.dojoPatternIdx;
         const unlocked = state.unlockedPhrases.includes(p.id);
         return `
-          <button data-pidx="${idx}" type="button" class="dojo-ptab text-left p-3 rounded-xl border-2 transition ${
+          <button data-pidx="${globalIdx}" type="button" class="dojo-ptab text-left p-3 rounded-xl border-2 transition ${
             active
               ? 'border-amber-500 bg-amber-50/90 shadow-sm'
               : 'border-slate-200 bg-white hover:border-amber-300'
           }">
             <div class="flex items-center justify-between gap-1 mb-1">
-              <span class="text-[11px] font-bold ${active ? 'text-amber-800' : 'text-slate-500'}">型 ${idx + 1}</span>
+              <span class="text-[11px] font-bold ${active ? 'text-amber-800' : 'text-slate-500'}">${p.ep.toUpperCase()} · 型 ${globalIdx + 1}</span>
               ${unlocked ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">本編登場済</span>' : '<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">先取り練習</span>'}
             </div>
             <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">${p.chunk}</div>
@@ -1504,7 +1996,6 @@
             <span class="text-xs text-slate-400">${slotGroup.label}</span>
           </div>
 
-          <!-- Live Assembled Sentence -->
           <div class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 flex items-center justify-between gap-3">
             <div>
               <div class="text-base sm:text-xl font-bold text-amber-200 leading-snug">${currentOpt.full}</div>
@@ -1515,7 +2006,6 @@
             </button>
           </div>
 
-          <!-- Slot Chips -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             ${slotGroup.options.map((opt, oIdx) => `
               <button data-oidx="${oIdx}" type="button" class="slot-chip text-left px-3.5 py-2.5 rounded-xl border transition ${
@@ -1609,12 +2099,12 @@
             return `
               <div class="bg-slate-100/80 border border-dashed border-slate-300 rounded-2xl p-4 flex items-center justify-between gap-3 text-slate-400">
                 <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-xl bg-slate-200 flex items-center justify-center">
+                  <div class="w-10 h-10 rounded-xl bg-slate-200 flex items-center justify-center shrink-0">
                     <i data-lucide="lock" class="w-4 h-4"></i>
                   </div>
                   <div>
                     <div class="text-sm font-semibold text-slate-500">未記録のフレーズ（${p.scene}）</div>
-                    <div class="text-xs">第1話を進めるか、道場でクリアすると記録されます。</div>
+                    <div class="text-xs">本編を進めるか、道場でクリアすると記録されます。</div>
                   </div>
                 </div>
               </div>
@@ -1682,7 +2172,7 @@
         });
         container.innerHTML = `
           <div class="bg-amber-50/70 border border-amber-200 rounded-xl px-4 py-3 text-xs sm:text-sm text-amber-950 flex items-center justify-between gap-2">
-            <span>第1話のセリフに出てくるネイティブ表現 <strong>${VOCAB_GLOSSARY.length}個</strong> のミニ辞典です。保存した表現が上に並びます。</span>
+            <span>EP.01〜02のセリフに出てくるネイティブ表現 <strong>${VOCAB_GLOSSARY.length}個</strong> のミニ辞典です。保存した表現が上に並びます。</span>
             <span class="shrink-0 font-bold text-amber-800">保存済: ${state.savedVocabIds.length}</span>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1801,7 +2291,7 @@
 
       const mapGrid = document.getElementById('town-map-grid');
       mapGrid.innerHTML = TOWN_SPOTS.map(s => {
-        const isUnlocked = s.status === 'unlocked';
+        const isUnlocked = s.unlockedEp === 'ep1' || s.unlockedEp === 'ep2';
         return `
           <div class="rounded-xl p-3.5 border flex items-start gap-3 ${
             isUnlocked
@@ -1848,13 +2338,14 @@
       });
     });
 
-    document.querySelectorAll('.jump-btn').forEach(btn => {
+    document.querySelectorAll('.dojo-ep-filter').forEach(btn => {
       btn.addEventListener('click', () => {
-        state.stepIndex = Number(btn.dataset.jump);
-        state.chosenReply = null;
-        state.activeVocabId = null;
+        state.dojoEpFilter = btn.dataset.dojoEp;
+        state.dojoSlotIdx = 0;
+        state.dojoQuizFeedback = null;
         saveState();
-        renderAll();
+        renderDojo();
+        lucide.createIcons();
       });
     });
 
@@ -1901,9 +2392,11 @@
 
     function buildSaveCode() {
       const payload = {
-        v: 1,
+        v: 2,
+        currentEp: state.currentEp,
         ep1Completed: state.ep1Completed,
-        stepIndex: state.stepIndex,
+        ep2Completed: state.ep2Completed,
+        epSteps: state.epSteps,
         unlockedPhrases: state.unlockedPhrases,
         unlockedLore: state.unlockedLore,
         savedVocabIds: state.savedVocabIds,
@@ -1971,10 +2464,17 @@
         if (!parsed || typeof parsed !== 'object' || typeof parsed.v !== 'number') {
           throw new Error('invalid format');
         }
+        const mergedSteps = {
+          ep1: typeof parsed.stepIndex === 'number' ? parsed.stepIndex : 0,
+          ep2: 0,
+          ...(parsed.epSteps || {})
+        };
         state = {
           ...state,
+          currentEp: parsed.currentEp && EPISODES[parsed.currentEp] ? parsed.currentEp : 'ep1',
           ep1Completed: Boolean(parsed.ep1Completed),
-          stepIndex: typeof parsed.stepIndex === 'number' ? Math.max(0, Math.min(STORY_STEPS.length - 1, parsed.stepIndex)) : 0,
+          ep2Completed: Boolean(parsed.ep2Completed),
+          epSteps: mergedSteps,
           unlockedPhrases: Array.isArray(parsed.unlockedPhrases) ? parsed.unlockedPhrases : [],
           unlockedLore: Array.isArray(parsed.unlockedLore) ? parsed.unlockedLore : ['lore1'],
           savedVocabIds: Array.isArray(parsed.savedVocabIds) ? parsed.savedVocabIds : [],
@@ -2007,6 +2507,7 @@
     document.getElementById('btn-reset-confirm').addEventListener('click', () => {
       state = {
         ...DEFAULT_STATE,
+        epSteps: { ...DEFAULT_STATE.epSteps },
         bonds: { ...DEFAULT_STATE.bonds },
         unlockedPhrases: [],
         unlockedLore: ['lore1'],
@@ -2017,13 +2518,14 @@
       saveState();
       resetModal.classList.add('hidden');
       resetModal.classList.remove('flex');
-      showToast('第1話を最初からリセットしました');
+      showToast('学習記録を最初からリセットしました');
       renderAll();
     });
 
     // Dynamic Web App Manifest for Android/iOS standalone installation
     (function setupWebAppManifest() {
       try {
+        const iconHref = document.querySelector('link[rel="icon"]')?.getAttribute('href') || '';
         const manifest = {
           name: 'Port Halcyon — 港町のシェアハウス英会話',
           short_name: 'Port Halcyon',
@@ -2033,14 +2535,7 @@
           orientation: 'portrait',
           background_color: '#faf6f0',
           theme_color: '#182334',
-          icons: [
-            {
-              src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23182334'/%3E%3Cstop offset='100%25' stop-color='%232a3f5f'/%3E%3C/linearGradient%3E%3ClinearGradient id='sun' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fcd34d'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='210' r='96' fill='url(%23sun)' opacity='0.92'/%3E%3Cpath d='M232 340 L242 180 L270 180 L280 340 Z' fill='%23faf6f0'/%3E%3Crect x='236' y='162' width='40' height='22' rx='6' fill='%23fef3c7'/%3E%3Cpath d='M232 164 L256 136 L280 164 Z' fill='%23d97706'/%3E%3Cpath d='M64 368 Q160 328 256 364 T448 356 L448 448 L64 448 Z' fill='%230ea5e9' opacity='0.35'/%3E%3Cpath d='M64 396 Q160 364 256 392 T448 388 L448 448 L64 448 Z' fill='%2338bdf8' opacity='0.45'/%3E%3C/svg%3E",
-              sizes: '512x512',
-              type: 'image/svg+xml',
-              purpose: 'any maskable'
-            }
-          ]
+          icons: iconHref ? [{ src: iconHref, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }] : []
         };
         const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
         const manifestUrl = URL.createObjectURL(blob);
@@ -2048,12 +2543,10 @@
         link.rel = 'manifest';
         link.href = manifestUrl;
         document.head.appendChild(link);
-      } catch (e) {
-        // Safe fallback if manifest creation is blocked
-      }
+      } catch (e) {}
     })();
 
-    // Download self-contained index.html for Netlify Drop / GitHub Pages
+    // Download self-contained index.html
     document.getElementById('btn-download-html').addEventListener('click', () => {
       try {
         const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
@@ -2068,7 +2561,7 @@
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         showToast('index.html をダウンロードしました！');
       } catch (e) {
-        showToast('この環境ではダウンロードが制限されています。Canvasのコードコピーをご利用ください');
+        showToast('この環境ではダウンロードが制限されています。配布ZIPをご利用ください');
       }
     });
 
